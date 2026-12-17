@@ -5,3 +5,8 @@ dist/
 .env*
 *.tsbuildinfo
 *.log
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

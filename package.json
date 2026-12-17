@@ -6,13 +6,12 @@
 	"scripts": {
 		"dev": "vite",
 		"watch": "tsc --noEmit --watch",
-		"build": "tsc -b && vite build",
+		"build": "tsc -b && cf build",
 		"lint": "biome check --write",
-		"check": "tsc && biome check && vite build && wrangler deploy --dry-run",
+		"check": "tsc && biome check && cf build && cf deploy --dry-run",
 		"preview": "vite preview",
-		"server:remote": "wrangler dev --remote",
-		"server:local": "wrangler dev",
-		"deploy": "pnpm run build && wrangler deploy",
+		"server:local": "cf dev",
+		"deploy": "pnpm run build && cf deploy --prebuilt",
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {
@@ -31,6 +30,7 @@
 		"@types/react-dom": "^19.3.0",
 		"@types/three": "^0.187.0",
 		"@vitejs/plugin-react": "^6.3.1",
+		"cf": "^1.1.0",
 		"typescript": "^7.0.2",
 		"vite": "^8.4.2",
 		"wrangler": "^4.173.1"
